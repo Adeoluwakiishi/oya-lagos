@@ -1,0 +1,23 @@
+[
+  {"name": "Eventbrite: Christian", "url": "https://www.eventbrite.com/d/nigeria--lagos/christian/", "hint": "Christian"},
+  {"name": "Eventbrite: worship concerts", "url": "https://www.eventbrite.com/d/nigeria--lagos--85675343/praise-and-worship-concerts/", "hint": "Christian"},
+  {"name": "WOFBEC", "url": "https://wofbec.org/", "hint": "Christian"},
+  {"name": "Silent Book Club and socials", "url": "https://sipandpaintlagos.com/?filter=all", "hint": "Books or Social"},
+  {"name": "Silent Book Club Mainland", "url": "https://silentbookclubmainland.com/book-clubs-lagos-mainland", "hint": "Books"},
+  {"name": "Eventbrite: books", "url": "https://www.eventbrite.com/d/nigeria--lagos/book-club/", "hint": "Books"},
+  {"name": "Awe Lagos newsletter", "url": "https://awelagos.substack.com/feed", "hint": "Art or Plays"},
+  {"name": "Lagos Gallery Weekend", "url": "https://lagosgalleryweekend.com/", "hint": "Art"},
+  {"name": "ART X Lagos", "url": "https://www.artxlagos.com/about", "hint": "Art"},
+  {"name": "OxiArt", "url": "https://oxiart.ng/events", "hint": "Art"},
+  {"name": "Terra Kulture tickets", "url": "https://tickets.terrakulture.com/", "hint": "Plays"},
+  {"name": "Naija Theatre", "url": "https://naijatheatre.com/", "hint": "Plays"},
+  {"name": "Oazis", "url": "https://oazis.app/en/whats-on/lagos", "hint": "any", "noPrice": true},
+  {"name": "AllEvents", "url": "https://allevents.in/lagos/all", "hint": "any", "noPrice": true},
+  {"name": "AllEvents: this weekend", "url": "https://allevents.in/lagos/this-weekend", "hint": "any", "noPrice": true},
+  {"name": "Shows.ng", "url": "https://shows.ng/events/lagos", "hint": "any"},
+  {"name": "Awari", "url": "https://awariapp.com/events", "hint": "any"},
+  {"name": "Eventbrite: all Lagos", "url": "https://www.eventbrite.com/d/nigeria--lagos/all-events/", "hint": "any"},
+  {"name": "Bandsintown", "url": "https://www.bandsintown.com/c/lagos-nigeria", "hint": "Secular concerts, or Christian for gospel acts"},
+  {"name": "Lagos Outside", "url": "https://www.lagosoutside.com/events/", "hint": "Culture"},
+  {"name": "Cinephiles: coming soon", "url": "https://cinephiles.ng/", "hint": "Films, only ones with a coming release date"}
+]

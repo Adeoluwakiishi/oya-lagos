@@ -1,0 +1,40 @@
+name: Weekly events update
+
+on:
+  schedule:
+    - cron: "23 11 * * 4" # Thursdays, 12:23pm in Lagos
+  workflow_dispatch: # adds a Run workflow button
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: weekly-update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the updater
+        run: python3 updater/test_update.py
+      - name: Find events
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 updater/update.py
+      - name: Save the results
+        run: |
+          git config user.name "Oya Lagos updater"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add events.json updater/report.md
+          [ ! -f updater/trial-events.json ] || git add updater/trial-events.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Weekly update"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Refresh the website
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
