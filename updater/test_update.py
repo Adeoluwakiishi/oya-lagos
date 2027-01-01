@@ -67,11 +67,17 @@ class Checks(unittest.TestCase):
         t = TEXT + " Lagos Carnival Monday 29 March 2027 (expected)"
         self.assertIsNone(u.check(item(title="Lagos Carnival", cat="Culture", quote="Monday 29 March 2027", start="2027-03-29", end="2027-03-29"), t, LINKS, SRC, AREAS, T)[0])
 
+    def test_strict_sites_need_a_venue(self):
+        go = lambda v: u.check(item(venue=v, address="", price=None), TEXT, LINKS, dict(SRC, strict=True), AREAS, T)[0]
+        self.assertIsNone(go("Lagos, Nigeria"))
+        self.assertIsNotNone(go("RCCG Region 26"))
+
     def test_same_event(self):
         e = lambda t, a=None, d="2027-02-06": {"title": t, "cat": "Learning", "start": d, "end": d, "area": a}
         self.assertTrue(u.same(e("Career and Business Success Summit 2027"), e("Success Summit Career Business (CABSS) | Free")))
         self.assertTrue(u.same(e("Amapianoland Lagos"), e("AMAPIANO LAND LAGOS - New Years Party")))
         self.assertFalse(u.same(e("Silent Book Club VI", "vi"), e("Silent Book Club Lekki", "lekki")))
+        self.assertTrue(u.same(e("Access Bank Lagos City Marathon", "surulere"), e("Access Bank Lagos City Marathon 2027", "vi")))
         self.assertFalse(u.same(e("Suya and Wine"), e("Wine Tasting")))
 
 

@@ -202,7 +202,7 @@ def place(venue, address, areas, events=()):
         if k in areas and re.search(rf"\b({w})", t):
             return k
     for k, v in areas.items():
-        if k not in ("lekki", "chevron") and re.search(rf"\b{re.escape(v['name'].lower().split(' (')[0])}\b", t):
+        if k not in ("lekki", "chevron", "airport") and re.search(rf"\b{re.escape(v['name'].lower().split(' (')[0])}\b", t):
             return k
     return next((e["area"] for e in events if e.get("area") and len(norm(venue)) > 5 and not re.search(r"listing|booking|eventbrite|announced|streets", venue, re.I) and norm(e.get("venue")) == norm(venue)), None)
 
@@ -277,6 +277,8 @@ def check(x, text, links, src, areas, today, events=()):
     elif not (pq and near(pq, title, page) and re.search(r"₦|NGN|naira|\bN\s?\d", raw, re.I) and str(int(price)) in re.findall(r"\d+", raw.replace(",", "")) and 500 <= price <= 5_000_000):
         price = None
     venue, address, when = clean(x.get("venue"), 90), clean(x.get("address"), 140), clean(x.get("time"), 60)
+    if src.get("strict") and not re.sub(r"\b(lagos|nigeria|state|island|mainland|online|venue|on|listing|tba|see|lga|local|government|area|la)\b|\d", "", norm(venue + " " + address)).strip():
+        return None, "no real venue is given"
     area = place(venue, address, areas, events)
     if norm(address) == norm(venue):
         address = ""
@@ -293,9 +295,11 @@ def check(x, text, links, src, areas, today, events=()):
 
 def same(a, b):
     """True if two entries are the same event."""
+    x, y = norm(a["title"]), norm(b["title"])
+    if (x == y or min(len(x), len(y)) > 14 and (x in y or y in x)) and a["start"] == b["start"]:
+        return True
     if a.get("area") and b.get("area") and a["area"] != b["area"] and "expected" not in (a.get("status"), b.get("status")):
         return False
-    x, y = norm(a["title"]), norm(b["title"])
     alike = x == y or difflib.SequenceMatcher(None, x, y).ratio() > 0.8 or min(len(x), len(y)) > 9 and (x in y or y in x)
     if not alike and a["start"] == b["start"]:
         # the same day, and one name holds nearly all the words of the other
