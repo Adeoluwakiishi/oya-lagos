@@ -348,6 +348,23 @@ def film_info(raw):
     return None
 
 
+# Only studios, distributors and film makers: many "official trailers" on YouTube are copies.
+STUDIOS = re.compile(r"^(Marvel Entertainment|Disney|Walt Disney Studios.*|Pixar|20th Century Studios.*|Warner Bros\..*|Sony Pictures.*|Universal Pictures.*|"
+                     r"Paramount Pictures.*|Lionsgate.*|A24|DreamWorks.*|Illumination|FilmOne.*|EbonyLife.*|FAAN TV|Nile Entertainment.*|Cinemax Distribution.*|Genesis Pictures.*|Mount Zion.*)$", re.I)
+
+
+def trailer(raw):
+    """The film page's own trailer link, kept only when YouTube says a known studio posted it and it may be embedded."""
+    m = re.search(r"(?:youtube(?:-nocookie)?\.com/(?:watch\?v=|embed/)|youtu\.be/)([\w-]{11})(?![\w-])", raw)
+    if not m:
+        return None
+    try:
+        by = json.loads(get(f"https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v={m.group(1)}"))["author_name"]
+    except Exception:
+        return None
+    return {"id": m.group(1), "by": by[:60]} if STUDIOS.match(by) else None
+
+
 def films(data, today, log, get, ask_ai):
     url = "https://lagocine.com/"
     try:
@@ -386,7 +403,10 @@ def films(data, today, log, get, ask_ai):
             continue
         chains = [c for c in ("Filmhouse", "Genesis") if re.search(rf"\b{c}\b (?!does not)[A-Z]", text)]
         name = film_info(raw)
+        vid = trailer(raw)
         if known:
+            if vid and not known.get("video"):
+                known["video"] = vid
             known["chains"] = chains or known.get("chains", [])
             if name and known["summary"].startswith("Listed in Lagos cinemas"):
                 fresh.append((known, name[1]))
@@ -398,7 +418,11 @@ def films(data, today, log, get, ask_ai):
         old = next((e for e in data["events"] if same(e, ev)), None)
         if old:  # a film listed as coming has now opened, or has a second page
             old.update(url=u, end=until, chains=chains or old.get("chains", []), start=min(old["start"], ev["start"]))
+            if vid and not old.get("video"):
+                old["video"] = vid
             continue
+        if vid:
+            ev["video"] = vid
         ev["id"] = new_id(ev, {e["id"] for e in data["events"]})
         data["events"].append(ev)
         log["added"].append(f"{title} (film)")

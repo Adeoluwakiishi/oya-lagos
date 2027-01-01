@@ -288,7 +288,11 @@
    "action": "See programme",
    "source": "wofbec.org",
    "instagram": null,
-   "status": "confirmed"
+   "status": "confirmed",
+   "video": {
+    "id": "z5sq5YowKxs",
+    "by": "Pastor Poju Oyemade"
+   }
   },
   {
    "id": "wofbec-final-night",
@@ -307,7 +311,11 @@
    "action": "See details",
    "source": "wofbec.org",
    "instagram": null,
-   "status": "confirmed"
+   "status": "confirmed",
+   "video": {
+    "id": "z5sq5YowKxs",
+    "by": "Pastor Poju Oyemade"
+   }
   },
   {
    "id": "liquid-fire-2027",
@@ -1541,7 +1549,7 @@
    "url": "https://leadership.ng/the-experience-21-lagos-set-for-worship-with-20-gospel-stars/",
    "action": "Check for updates",
    "source": "Leadership",
-   "instagram": null,
+   "instagram": "https://www.instagram.com/theexperiencelagos/",
    "status": "expected"
   },
   {
@@ -2332,7 +2340,11 @@
    "action": "All showtimes",
    "source": "Lagocine",
    "instagram": null,
-   "status": "confirmed"
+   "status": "confirmed",
+   "video": {
+    "id": "Wb8Tq_HD4E8",
+    "by": "Marvel Entertainment"
+   }
   },
   {
    "chains": [
@@ -2355,7 +2367,11 @@
    "action": "All showtimes",
    "source": "Lagocine",
    "instagram": null,
-   "status": "confirmed"
+   "status": "confirmed",
+   "video": {
+    "id": "_k6RThkfv_c",
+    "by": "Warner Bros. UK & Ireland"
+   }
   },
   {
    "chains": [
@@ -2377,7 +2393,11 @@
    "action": "All showtimes",
    "source": "Lagocine",
    "instagram": null,
-   "status": "confirmed"
+   "status": "confirmed",
+   "video": {
+    "id": "wZMT9fMVN9Q",
+    "by": "EbonyLife Studios"
+   }
   },
   {
    "chains": [
@@ -2399,7 +2419,11 @@
    "action": "All showtimes",
    "source": "Lagocine",
    "instagram": null,
-   "status": "confirmed"
+   "status": "confirmed",
+   "video": {
+    "id": "X6WHeELjKoM",
+    "by": "PlayStation, part of Sony"
+   }
   },
   {
    "chains": [],
@@ -2419,7 +2443,11 @@
    "action": "All showtimes",
    "source": "Lagocine",
    "instagram": null,
-   "status": "confirmed"
+   "status": "confirmed",
+   "video": {
+    "id": "sTJ3ZKxIePQ",
+    "by": "Damilola Mike-Bamiloye"
+   }
   },
   {
    "chains": [],
@@ -2459,7 +2487,11 @@
    "action": "All showtimes",
    "source": "Lagocine",
    "instagram": null,
-   "status": "confirmed"
+   "status": "confirmed",
+   "video": {
+    "id": "2sebeLyXf_U",
+    "by": "FilmOne NG"
+   }
   },
   {
    "chains": [],
@@ -2479,7 +2511,11 @@
    "action": "All showtimes",
    "source": "Lagocine",
    "instagram": null,
-   "status": "confirmed"
+   "status": "confirmed",
+   "video": {
+    "id": "ZRvPE_soiuI",
+    "by": "FAAN TV"
+   }
   },
   {
    "chains": [],
@@ -2639,7 +2675,11 @@
    "action": "All showtimes",
    "source": "Lagocine",
    "instagram": null,
-   "status": "confirmed"
+   "status": "confirmed",
+   "video": {
+    "id": "sGKdDl5G00Q",
+    "by": "Sony Pictures Releasing Australia"
+   }
   },
   {
    "chains": [],
@@ -2659,7 +2699,11 @@
    "action": "All showtimes",
    "source": "Lagocine",
    "instagram": null,
-   "status": "confirmed"
+   "status": "confirmed",
+   "video": {
+    "id": "jdBnS4HGQoA",
+    "by": "Paramount Pictures UK"
+   }
   },
   {
    "chains": [],
@@ -2679,7 +2723,11 @@
    "action": "All showtimes",
    "source": "Lagocine",
    "instagram": null,
-   "status": "confirmed"
+   "status": "confirmed",
+   "video": {
+    "id": "Pk35n9QJc6Q",
+    "by": "Walt Disney Studios Malaysia"
+   }
   },
   {
    "chains": [],
@@ -2699,7 +2747,11 @@
    "action": "All showtimes",
    "source": "Cinephiles",
    "instagram": null,
-   "status": "confirmed"
+   "status": "confirmed",
+   "video": {
+    "id": "s8LvgBXPo_c",
+    "by": "Paramount Pictures UK"
+   }
   },
   {
    "chains": [],
@@ -2719,7 +2771,11 @@
    "action": "All showtimes",
    "source": "Cinephiles",
    "instagram": null,
-   "status": "confirmed"
+   "status": "confirmed",
+   "video": {
+    "id": "e67Qtn_3hkc",
+    "by": "Disney"
+   }
   },
   {
    "chains": [],
@@ -2739,7 +2795,11 @@
    "action": "All showtimes",
    "source": "Cinephiles",
    "instagram": null,
-   "status": "confirmed"
+   "status": "confirmed",
+   "video": {
+    "id": "7xYxKxKR_C0",
+    "by": "PlayStation, part of Sony"
+   }
   },
   {
    "chains": [],
@@ -2762,5 +2822,51 @@
    "status": "confirmed"
   }
  ],
- "noticeUntil": "2027-01-16"
+ "noticeUntil": "2027-01-16",
+ "accounts": [
+  {
+   "match": "silent book club vi",
+   "instagram": "silentbookclubvi"
+  },
+  {
+   "match": "silent book club mainland",
+   "instagram": "silentbookclubmainland"
+  },
+  {
+   "match": "silent book club lekki",
+   "instagram": "silentbookclublekki"
+  },
+  {
+   "match": "adegbola gallery",
+   "instagram": "adegbola.gallery"
+  },
+  {
+   "match": "terra kulture",
+   "instagram": "terrakulture"
+  },
+  {
+   "match": "tiwani contemporary",
+   "instagram": "tiwanicontemporary"
+  },
+  {
+   "match": "lagos gallery weekend",
+   "instagram": "lagosgalleryweekend"
+  },
+  {
+   "match": "art x lagos",
+   "instagram": "artxlagos"
+  },
+  {
+   "match": "wofbec",
+   "instagram": "wofbec"
+  },
+  {
+   "match": "africa international film festival",
+   "instagram": "afriff"
+  },
+  {
+   "cat": "Films",
+   "instagram": "genesiscinemas"
+  }
+ ]
 }
