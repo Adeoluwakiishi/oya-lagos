@@ -94,7 +94,7 @@ class Run(unittest.TestCase):
             if url == "https://lagocine.com/": return home
             if "lagocine.com/movie" in url: return film
             return (pages or {}).get(url, HTML)
-        ask = lambda p: [{"n": i, "summary": "A fresh short story line for it."} for i in range(9)] if p.startswith("For each film") else copy.deepcopy(answers)
+        ask = lambda p: [{"n": i, "keep": True} for i in range(30)] if p.startswith("You are the editor") else [{"n": i, "summary": "A fresh short story line for it."} for i in range(9)] if p.startswith("For each film") else copy.deepcopy(answers)
         return u.run(copy.deepcopy(self.data), sources or [dict(SRC, name=f"S{i}") for i in range(4)], today, get, ask)
 
     def test_full(self):
@@ -119,6 +119,14 @@ class Run(unittest.TestCase):
         d, log = self.go([item(title="Felabration 2027", cat="Secular concerts", quote="Monday, 11 October 2027", start="2027-10-11", end="2027-10-17")], {SRC["url"]: page})
         f = next(e for e in d["events"] if e["id"] == "felabration")
         self.assertEqual((f["start"], f["status"]), ("2027-10-11", "confirmed"))
+
+    def test_second_check(self):
+        for reply in ([{"n": 0, "keep": False}], [], [{"n": 0, "keep": "true"}]):
+            log = {k: [] for k in ("added", "dropped", "failed")}
+            e = item(id="x")
+            d = {"events": [e]}
+            u.review(d, [e], log, lambda p: reply)
+            self.assertEqual((d["events"], log["added"]), ([], []))
 
     def test_sites_down_blocks_publish(self):
         def dead(url): raise OSError("down")

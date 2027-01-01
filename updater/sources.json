@@ -23,12 +23,10 @@
   {"name": "SOLD OUT Conference", "url": "https://soldoutconference.org/", "hint": "Christian"},
   {"name": "EventsKona", "url": "https://www.eventskona.com/events/lagos", "hint": "any"},
   {"name": "Eventickit", "url": "https://eventickit.com/events/city/lagos", "hint": "any"},
-  {"name": "Svents", "url": "https://svents.com/city/ng/lagos", "hint": "any", "noPrice": true, "strict": true},
   {"name": "Rio Times Lagos guide", "url": "https://www.riotimesonline.com/what-to-do-in-lagos-in-{month}-{year}/", "hint": "any"},
   {"name": "Rele Gallery", "url": "https://www.rele.co/exhibitions/", "hint": "Art. Only shows in Lagos"},
   {"name": "Tiwani Contemporary", "url": "https://www.tiwani.co.uk/", "hint": "Art. Only shows in Lagos"},
   {"name": "DADA Gallery", "url": "https://www.thedadagallery.com/", "hint": "Art. Only shows in Lagos"},
-  {"name": "Yemisi Shyllon Museum", "url": "https://ysma.pau.edu.ng/", "hint": "Art"},
   {"name": "Immersia", "url": "https://immersia.show/", "hint": "Plays"},
   {"name": "Silent Book Club Lekki", "url": "https://silentbookclublekki.com", "hint": "Books"}
 ]
