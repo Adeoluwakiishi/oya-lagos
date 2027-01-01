@@ -9,11 +9,11 @@ HTML = """<script type="application/ld+json">{"@type":"Event","name":"Data Night
 <a href="/e/old">Old Show</a> Sat, Jan 24 <a href="/e/free">Poetry Hour</a> Sun, Feb 14th. Free entry. <a href="/e/afro">Afrobeats Social</a> Fri 12 Feb 2027
 <script>var x="Secret Show 1 March 2027"</script>""" + "<p>filler text about Lagos events</p>" * 10
 TEXT, LINKS = u.read_page(HTML, SRC["url"])
-AREAS = {"yaba": {"name": "Yaba"}}
+AREAS = {"yaba": {"name": "Yaba"}, "egbeda": {"name": "Egbeda"}, "vi": {"name": "Victoria Island"}}
 
 
 def item(**k):
-    d = dict(title="Big Praise Night", cat="Christian", start="2027-02-06", end="2027-02-06", time="5pm", venue="Hall", address="", area="yaba",
+    d = dict(title="Big Praise Night", cat="Christian", start="2027-02-06", end="2027-02-06", time="5pm", venue="Hall", address="3 Herbert Macaulay Way, Yaba", area="yaba",
              price=5000, price_quote="Tickets ₦5,000", url="https://x.test/e/praise", summary="A night of praise.", quote="Saturday, 6 February 2027")
     d.update(k)
     return d
@@ -51,6 +51,28 @@ class Checks(unittest.TestCase):
     def test_secular_kept_apart(self):
         e, _ = self.chk(title="Afrobeats Social", cat="Social", url="https://x.test/e/afro", quote="Fri 12 Feb 2027", start="2027-02-12", end="2027-02-12", price=None)
         self.assertEqual(e["cat"], "Secular concerts")
+
+
+    def test_area_is_never_guessed(self):
+        self.assertIsNone(self.chk(venue="Educe Studios", address="Lagos", area="egbeda")[0]["area"])
+        self.assertEqual(self.chk(venue="Landmark Centre", address="")[0]["area"], "vi")
+
+    def test_trade_and_wrong_category(self):
+        t = TEXT + " Nigeria HVACR Expo Sat 6 February 2027 Diana Sings Sat 6 February 2027"
+        go = lambda **k: u.check(item(quote="Sat 6 February 2027", price=None, **k), t, LINKS, SRC, AREAS, T)[0]
+        self.assertIsNone(go(title="Nigeria HVACR Expo"))
+        self.assertEqual(go(title="Diana Sings", summary="A music event.")["cat"], "Secular concerts")
+
+    def test_expected_is_not_confirmed(self):
+        t = TEXT + " Lagos Carnival Monday 29 March 2027 (expected)"
+        self.assertIsNone(u.check(item(title="Lagos Carnival", cat="Culture", quote="Monday 29 March 2027", start="2027-03-29", end="2027-03-29"), t, LINKS, SRC, AREAS, T)[0])
+
+    def test_same_event(self):
+        e = lambda t, a=None, d="2027-02-06": {"title": t, "cat": "Learning", "start": d, "end": d, "area": a}
+        self.assertTrue(u.same(e("Career and Business Success Summit 2027"), e("Success Summit Career Business (CABSS) | Free")))
+        self.assertTrue(u.same(e("Amapianoland Lagos"), e("AMAPIANO LAND LAGOS - New Years Party")))
+        self.assertFalse(u.same(e("Silent Book Club VI", "vi"), e("Silent Book Club Lekki", "lekki")))
+        self.assertFalse(u.same(e("Suya and Wine"), e("Wine Tasting")))
 
 
 class Run(unittest.TestCase):
