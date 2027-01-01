@@ -25,6 +25,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 updater/update.py
       - name: Save the results
+        if: success() || failure()
         run: |
           git config user.name "Oya Lagos updater"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

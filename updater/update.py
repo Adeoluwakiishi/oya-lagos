@@ -429,6 +429,8 @@ def run(data, sources, today, get, ask_ai, pause=0):
     films(data, today, log, get, ask_ai)
     areas = data["areas"]
     for src in sources:
+        # some guides have a new address each month
+        src = dict(src, url=src["url"].replace("{month}", MONTHS[today.month - 1]).replace("{year}", str(today.year)))
         try:
             text, links = read_page(get(src["url"]), src["url"])
             if len(text) < 200:
@@ -513,6 +515,8 @@ def main():
         with open(target, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
             f.write("\n")
+    else:  # a failed run makes GitHub email the owner, so nobody has to check each week
+        raise SystemExit("Not published: " + "; ".join(stop))
 
 
 if __name__ == "__main__":
