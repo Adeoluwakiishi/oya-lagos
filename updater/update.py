@@ -293,7 +293,7 @@ def check(x, text, links, src, areas, today, events=()):
 
 def same(a, b):
     """True if two entries are the same event."""
-    if a.get("area") and b.get("area") and a["area"] != b["area"]:
+    if a.get("area") and b.get("area") and a["area"] != b["area"] and "expected" not in (a.get("status"), b.get("status")):
         return False
     x, y = norm(a["title"]), norm(b["title"])
     alike = x == y or difflib.SequenceMatcher(None, x, y).ratio() > 0.8 or min(len(x), len(y)) > 9 and (x in y or y in x)
