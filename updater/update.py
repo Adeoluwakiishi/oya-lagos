@@ -353,7 +353,7 @@ STUDIOS = re.compile(r"^(Marvel Entertainment|Disney|Walt Disney Studios.*|Pixar
                      r"Paramount Pictures.*|Lionsgate.*|A24|DreamWorks.*|Illumination|FilmOne.*|EbonyLife.*|FAAN TV|Nile Entertainment.*|Cinemax Distribution.*|Genesis Pictures.*|Mount Zion.*)$", re.I)
 
 
-def trailer(raw):
+def trailer(raw, get):
     """The film page's own trailer link, kept only when YouTube says a known studio posted it and it may be embedded."""
     m = re.search(r"(?:youtube(?:-nocookie)?\.com/(?:watch\?v=|embed/)|youtu\.be/)([\w-]{11})(?![\w-])", raw)
     if not m:
@@ -403,7 +403,7 @@ def films(data, today, log, get, ask_ai):
             continue
         chains = [c for c in ("Filmhouse", "Genesis") if re.search(rf"\b{c}\b (?!does not)[A-Z]", text)]
         name = film_info(raw)
-        vid = trailer(raw)
+        vid = trailer(raw, get)
         if known:
             if vid and not known.get("video"):
                 known["video"] = vid

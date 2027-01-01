@@ -97,6 +97,26 @@ class Run(unittest.TestCase):
         ask = lambda p: [{"n": i, "keep": True} for i in range(30)] if p.startswith("You are the editor") else [{"n": i, "summary": "A fresh short story line for it."} for i in range(9)] if p.startswith("For each film") else copy.deepcopy(answers)
         return u.run(copy.deepcopy(self.data), sources or [dict(SRC, name=f"S{i}") for i in range(4)], today, get, ask)
 
+    def test_trailer(self):
+        page = '<a href="https://www.youtube.com/watch?v=weS3mH3BZ1Y">Trailer</a>'
+        by = lambda n: lambda url: '{"author_name": "%s"}' % n
+        self.assertEqual(u.trailer(page, by("FilmOne NG")), {"id": "weS3mH3BZ1Y", "by": "FilmOne NG"})
+        self.assertIsNone(u.trailer(page, by("Nollycritic Trailers")))
+        self.assertIsNone(u.trailer("no link", by("FilmOne NG")))
+
+    def test_trailer_in_full_run(self):
+        asked = []
+        def get(url):
+            if "oembed" in url:
+                asked.append(url)
+                return '{"author_name": "FilmOne NG"}'
+            if url == "https://lagocine.com/": return '<a href="/movie/brand-new/">x</a>' + "".join(f'<a href="/movie/f{i}/">x</a>' for i in range(12))
+            return '<html><body><p>Genesis Maryland</p><a href="https://www.youtube.com/watch?v=weS3mH3BZ1Y">Trailer</a></body></html>'
+        d = copy.deepcopy(self.data)
+        u.films(d, dt.date(2027, 1, 7), {k: [] for k in ("read", "added", "removed", "changed", "dropped", "failed", "notes")}, get, lambda p: [])
+        self.assertTrue(asked)
+        self.assertTrue(any(e.get("video", {}).get("by") == "FilmOne NG" for e in d["events"]))
+
     def test_full(self):
         d, log = self.go([item(), item(title="Invented Gala Dinner")])
         ids = [e["id"] for e in d["events"]]
